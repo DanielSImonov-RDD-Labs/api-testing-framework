@@ -1,0 +1,93 @@
+base_url: "https://jsonplaceholder.typicode.com"
+
+auth:
+  type: none          # options: none | bearer | api_key
+  token: ""           # used when type = bearer
+  api_key: ""         # used when type = api_key
+  api_key_header: "X-API-Key"
+
+tests:
+  - name: "Get all posts"
+    endpoint: "/posts"
+    method: GET
+    expected_status: 200
+    max_response_time_ms: 2000
+    schema:
+      type: array
+      items:
+        type: object
+        required: [id, title, body, userId]
+        properties:
+          id:       { type: integer }
+          title:    { type: string }
+          body:     { type: string }
+          userId:   { type: integer }
+
+  - name: "Get single post"
+    endpoint: "/posts/1"
+    method: GET
+    expected_status: 200
+    max_response_time_ms: 1500
+    schema:
+      type: object
+      required: [id, title, body, userId]
+      properties:
+        id:     { type: integer }
+        title:  { type: string }
+        body:   { type: string }
+        userId: { type: integer }
+
+  - name: "Get post comments"
+    endpoint: "/posts/1/comments"
+    method: GET
+    expected_status: 200
+    max_response_time_ms: 2000
+    schema:
+      type: array
+      items:
+        type: object
+        required: [id, name, email, body, postId]
+        properties:
+          id:     { type: integer }
+          name:   { type: string }
+          email:  { type: string }
+          body:   { type: string }
+          postId: { type: integer }
+
+  - name: "Create a post"
+    endpoint: "/posts"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+    body:
+      title: "Test Post"
+      body: "This is a test"
+      userId: 1
+    expected_status: 201
+    max_response_time_ms: 3000
+    schema:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer }
+
+  - name: "Get non-existent post (expect 404)"
+    endpoint: "/posts/99999"
+    method: GET
+    expected_status: 404
+    max_response_time_ms: 2000
+
+  - name: "Get all users"
+    endpoint: "/users"
+    method: GET
+    expected_status: 200
+    max_response_time_ms: 2000
+    schema:
+      type: array
+      items:
+        type: object
+        required: [id, name, email]
+        properties:
+          id:    { type: integer }
+          name:  { type: string }
+          email: { type: string }

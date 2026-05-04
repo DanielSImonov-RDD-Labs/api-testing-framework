@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Reports (generated locally, uploaded as CI artifacts)
+reports/
+
+# IDE
+.vscode/
+.idea/
+
+# Env secrets
+.env
