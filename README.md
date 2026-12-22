@@ -3,7 +3,7 @@
 A lightweight, zero-boilerplate API testing framework where **test cases live in YAML, not code**.  
 Add 20 new endpoints to your test suite by editing one file — no Python required.
 
-![GitHub Actions](https://github.com/YOUR_USERNAME/api-testing-framework/actions/workflows/api-tests.yml/badge.svg)
+![GitHub Actions](https://github.com/DanielSImonov-RDD-Labs/api-testing-framework/actions/workflows/api-tests.yml/badge.svg)
 
 ---
 
@@ -11,7 +11,6 @@ Add 20 new endpoints to your test suite by editing one file — no Python requir
 
 Everyone writes `pytest` tests. What's impressive is a **framework you can extend without touching the code**.  
 Instead of writing a new test function every time an endpoint is added — you edit a YAML file and run.  
-That's the design thinking seniors notice immediately.
 
 ---
 
@@ -43,7 +42,7 @@ HTML report saved → reports/report.html
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/api-testing-framework.git
+git clone https://github.com/DanielSImonov-RDD-Labs/api-testing-framework.git
 cd api-testing-framework
 
 pip install -r requirements.txt
